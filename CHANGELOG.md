@@ -5,6 +5,13 @@ All notable changes to this project are documented here.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+- README no longer says 3/5-digit quotes are pip-normalised. Point-based inputs
+  are raw broker points, contrary to the 0.2.0 note below; the README now gives
+  the pip conversion for 3/5-digit and 2/4-digit brokers.
+
 ## [0.2.0] - 2025-01-15
 
 ### Added

@@ -38,7 +38,7 @@
 - 🧮 **Daily trade cap** — limit new entries per server day; the counter rolls over at the day boundary and is rebuilt on attach.
 - 🧱 **Magic-number trade management** — only ever touches its own trades; break-even and trailing run on every tick.
 - 📊 **On-chart dashboard** — a live panel showing position, last signal, spread, sizing mode, trailing/break-even state, trades today, and equity.
-- 🧷 **Defensive order handling** — every `OrderSend` / `OrderModify` / `OrderClose` is result-checked and logs `GetLastError()` on failure; 3/5-digit quotes are pip-normalised.
+- 🧷 **Defensive order handling** — every `OrderSend` / `OrderModify` / `OrderClose` is result-checked and logs `GetLastError()` on failure.
 
 ## 🚀 How to install & run on MetaTrader 4
 
@@ -83,6 +83,8 @@
 | `MagicNumber` | 20250101 | Identifies this EA's trades. |
 | `Slippage` | 30 | Max slippage (points). |
 | `ShowDashboard` | true | Draw the on-chart dashboard. |
+
+> 📏 **Points are broker points, not pips.** `MaxSpreadPoints`, `BE_LockPoints`, `TrailPoints`, `TrailStepPoints` and `Slippage` are used as entered, in units of the symbol's `Point`. On a 3/5-digit broker 10 points = 1 pip, so `MaxSpreadPoints = 30` allows 3 pips. On a 2/4-digit broker 1 point = 1 pip, so the same value allows 30 pips: divide the point defaults by 10 there.
 
 ## 🗺️ Roadmap
 
